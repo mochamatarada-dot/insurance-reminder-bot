@@ -187,8 +187,9 @@
     "company": "FWD",
     "amount": 3375,
     "due_mm_dd": "12-25",
-    "status": "pending",
-    "note": "รอบเดือน 12"
+    "status": "paid",
+    "note": "รอบเดือน 12",
+    "paid_date": "2026-12-12"
   },
   {
     "id": "PAI-06",
