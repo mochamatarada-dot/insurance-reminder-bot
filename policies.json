@@ -105,8 +105,9 @@
     "company": "MTL",
     "amount": 4186,
     "due_mm_dd": "11-29",
-    "status": "pending",
-    "note": "รอบเดือน 11"
+    "status": "paid",
+    "note": "รอบเดือน 11",
+    "paid_date": "2026-12-19"
   },
   {
     "id": "MIXI-10",
