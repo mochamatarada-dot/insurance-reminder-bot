@@ -2,15 +2,21 @@ name: Insurance Payment Reminder
 
 on:
   schedule:
-    # รอบแจ้งเตือนหลัก 3 เวลา (08:30, 12:30, 18:30 น. เวลาไทย)
+    # รอบแจ้งเตือนหลัก 1 เวลา (08:30 น. เวลาไทย) — ประหยัดโควต้าเหลือ ~30 นาที/เดือน
     - cron: '30 1 * * *'
-    - cron: '30 5 * * *'
-    - cron: '30 11 * * *'
+    # ปิดรอบกลางวัน/เย็นไว้ก่อน ถ้าต้องการเปิดกลับมาให้เอาเครื่องหมาย # ออก
+    # - cron: '30 5 * * *'   # 12:30 น.
+    # - cron: '30 11 * * *'  # 18:30 น.
   workflow_dispatch:
+
+concurrency:
+  group: insurance-reminder
+  cancel-in-progress: true
 
 jobs:
   check-and-notify:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,7 +27,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -q requests
 
       - name: Run insurance check script
         env:
