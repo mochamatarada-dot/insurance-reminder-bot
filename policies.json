@@ -164,8 +164,9 @@
     "company": "AIA",
     "amount": 32000,
     "due_mm_dd": "12-21",
-    "status": "pending",
-    "note": "รอบเดือน 12"
+    "status": "paid",
+    "note": "รอบเดือน 12",
+    "paid_date": "2026-12-29"
   },
   {
     "id": "MIXI-13",
