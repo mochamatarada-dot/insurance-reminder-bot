@@ -203,7 +203,8 @@
     "company": "ไทยประกัน",
     "amount": 18000,
     "due_mm_dd": "12-31",
-    "status": "pending",
-    "note": "รอบเดือน 12"
+    "status": "paid",
+    "note": "รอบเดือน 12",
+    "paid_date": "2026-12-29"
   }
 ]
